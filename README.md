@@ -84,7 +84,7 @@ Register in Claude Desktop: `claude_desktop_config.json` → `mcpServers`.
 - Tool descriptions are prompt-injectable — treat server output as untrusted
 
 ---
-Maintained by [aixisstudio](https://github.com/aixisstudio) — author of [Snitch](https://github.com/aixisstudio/Snitch), the open-source application firewall.
+Maintained by [aixisstudio](https://github.com/aixisstudio) — author of [Wiretap](https://github.com/aixisstudio/Wiretap), the open-source application firewall.
 
 ## License
 
