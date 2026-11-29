@@ -1,91 +1,83 @@
-# Awesome Mcp Servers
+**English** | [Francais](README.fr.md) | [Espanol](README.es.md) | [Chinese](README.zh-CN.md) | [Japanese](README.ja.md) | [Russian](README.ru.md)
 
-**English** | [Français](README.fr.md) | [Español](README.es.md) | [中文](README.zh-CN.md) | [日本語](README.ja.md) | [Русский](README.ru.md)
+# Awesome MCP Servers
 
-Model Context Protocol servers — the directory of MCP tools for AI agents
+A practical guide to the Model Context Protocol ecosystem: what MCP is, how to **evaluate a server before you trust it**, and how to write your own in under 40 lines.
 
-## 🔌 What is MCP?
+> The ecosystem moves fast. Names below are a dated snapshot (late 2026). Always check a server's repo activity before installing.
 
-**Model Context Protocol** (Anthropic, open standard) — the USB-C of AI tooling: one protocol that lets any LLM client talk to any tool/data source. A MCP server exposes **tools**, **resources**, and **prompts**; the client (Claude Desktop, Cursor, your agent) calls them.
+## What MCP is
 
-## 📂 Server directory
+MCP is an open protocol that lets an AI application (the client, such as an IDE or desktop assistant) talk to external capabilities (servers) through a standard interface. A server exposes:
 
-### 🗄️ Data & Databases
-| Server | What it connects |
-|---|---|
-| `postgres` | Query + inspect PostgreSQL |
-| `sqlite` | Local SQLite access |
-| `redis` | Key-value ops |
-| `clickhouse` | Analytics queries |
-| `snowflake` | Warehouse queries |
+- **Tools**: actions the model can call (run a query, create an issue)
+- **Resources**: data the model can read (files, records)
+- **Prompts**: reusable templates
 
-### 🌐 Web & Browsing
-| Server | What it connects |
-|---|---|
-| `playwright` | Full browser control |
-| `puppeteer` | Headless browser |
-| `fetch` | HTTP requests |
-| `brave-search` | Web search |
-| `firecrawl` | Scrape → clean markdown |
+Transports: **stdio** (local process, simplest) and **streamable HTTP** (remote servers, with authorization).
 
-### 🗂️ Files & System
-| Server | What it connects |
-|---|---|
-| `filesystem` | Scoped file access |
-| `git` | Repo operations |
-| `shell` | Command execution (careful!) |
-| `docker` | Container management |
+## Security first: an MCP server is code you run with your permissions
 
-### 🧰 Dev Platforms
-| Server | What it connects |
-|---|---|
-| `github` | Issues, PRs, repos |
-| `gitlab` | Same for GitLab |
-| `linear` | Issue tracking |
-| `sentry` | Error monitoring |
-| `aws` | Cloud resources |
+A server launched by your assistant can read what you can read. Treat install like adding a dependency with shell access.
 
-### 📅 Productivity
-| Server | What it connects |
-|---|---|
-| `slack` | Messages, channels |
-| `notion` | Docs & databases |
-| `google-drive` | Files |
-| `google-calendar` | Events |
-| `todoist` | Tasks |
+| Check | Why |
+|-------|-----|
+| Who maintains it, activity, stars, issues | abandoned servers rot and get hijacked |
+| Pin the exact version or commit | `npx -y pkg` fetches whatever is newest |
+| Read the tool list and arguments | broad tools (shell, arbitrary SQL, any URL) are risky |
+| Scope credentials to least privilege | read-only tokens, dedicated accounts, never your main one |
+| Prefer read-only by default | write tools need human approval per call |
+| Watch for prompt injection | tool results and fetched pages can contain instructions aimed at the model |
+| Sandbox where possible | container, separate user, restricted filesystem |
+| Observe its network behavior | a "local" server that phones home is a red flag; check with [Wiretap](https://github.com/aixisstudio/Wiretap) which hosts it contacts |
 
-### 🧠 Memory & Knowledge
-| Server | What it connects |
-|---|---|
-| `memory` | Persistent knowledge graph |
-| `qdrant` | Vector search |
-| `chroma` | Local embeddings store |
+Never let one server's output flow unreviewed into another server's write tool (the "confused deputy" chain).
 
-## 🛠️ Write your own (10 lines)
+## Essential servers by use case
 
-```python
-# python-sdk example
-from mcp.server.fastmcp import FastMCP
-mcp = FastMCP("my-server")
+| Need | Server | Notes |
+|------|--------|-------|
+| Reference implementations | `modelcontextprotocol/servers` (Filesystem, Fetch, Git, Memory, Time, Sequential Thinking) | maintained examples; start here and read the code |
+| Code hosting | GitHub's official MCP server | scope the token tightly |
+| Browser automation / testing | Playwright MCP | powerful; run against test sites |
+| Library documentation | Context7 | pulls up-to-date docs into context |
+| Databases | vendor servers for Postgres, SQLite and others | use read-only credentials |
+| Search / web | provider servers (search APIs) | results are untrusted content |
+| Productivity | Slack, Linear, Notion and similar vendor servers | OAuth scopes decide the blast radius |
 
-@mcp.tool()
-def hello(name: str) -> str:
-    return f"Hello {name}"
+Prefer **official vendor servers** over random community forks when both exist.
 
-mcp.run()
+## Write your own
+
+[`server_example.py`](server_example.py) is a complete working server using the official Python SDK:
+
+```
+pip install "mcp[cli]"
+python server_example.py
+npx @modelcontextprotocol/inspector python server_example.py
 ```
 
-Register in Claude Desktop: `claude_desktop_config.json` → `mcpServers`.
+It exposes two tools and one resource, with the secure defaults baked in: no shell, no arbitrary paths, bounded input, allowlisted resource names.
 
-## 🔐 Security notes
+Design rules for good servers:
 
-- MCP servers run **local code** — audit before installing
-- Prefer scoped filesystem access over `/`
-- Tool descriptions are prompt-injectable — treat server output as untrusted
+1. **Few, well-named tools** with precise descriptions. Models choose tools by description.
+2. **Typed arguments with validation.** Reject, do not coerce.
+3. **Return small, structured output.** Large dumps burn context and cost money.
+4. **Idempotent and read-only where possible.** Mark destructive tools clearly.
+5. **Clear errors** the model can act on.
+6. **Log calls** (without secrets) so you can audit what the model did.
 
----
-Maintained by [aixisstudio](https://github.com/aixisstudio) — author of [Wiretap](https://github.com/aixisstudio/Wiretap), the open-source application firewall.
+## Choosing a client
 
-## License
+Claude Desktop and Claude Code, Cursor, Windsurf / Devin Desktop, VS Code with Copilot, and many open-source clients support MCP. Configuration is usually a JSON file listing the command to launch each server.
 
-MIT
+## Resources
+
+- Specification and docs: modelcontextprotocol.io
+- Reference servers: github.com/modelcontextprotocol/servers
+- Inspector for debugging: `npx @modelcontextprotocol/inspector`
+
+## Related from aiXis Studio
+
+[awesome-ai-agents](https://github.com/aixisstudio/awesome-ai-agents) | [awesome-mcp-servers](https://github.com/aixisstudio/awesome-mcp-servers) | [rag-resources](https://github.com/aixisstudio/rag-resources) | [awesome-local-llm](https://github.com/aixisstudio/awesome-local-llm) | [llm-api-examples](https://github.com/aixisstudio/llm-api-examples) | **[Wiretap](https://github.com/aixisstudio/Wiretap)** - audit what your AI tools send out.
