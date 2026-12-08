@@ -46,6 +46,7 @@ Never let one server's output flow unreviewed into another server's write tool (
 | Productivity | Slack, Linear, Notion and similar vendor servers | OAuth scopes decide the blast radius |
 
 Prefer **official vendor servers** over random community forks when both exist.
+| Payments & Travel | [IMBA Wallet Agent MCP](https://github.com/IMBAwallet/agent-mcp) | Keyless Docs MCP + Ed25519 prepaid Spend MCP for virtual Visa/MC cards, 150+ eSIMs & ~20k gift cards (zero crypto withdrawals) |
 
 ## Write your own
 
