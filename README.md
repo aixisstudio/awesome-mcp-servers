@@ -45,6 +45,8 @@ Never let one server's output flow unreviewed into another server's write tool (
 | Search / web | provider servers (search APIs) | results are untrusted content |
 | Productivity | Slack, Linear, Notion and similar vendor servers | OAuth scopes decide the blast radius |
 
+| Private AI model discovery | [SealedIn MCP](https://sealedin.ai/mcp) | no registration; read-only models, pricing and docs for a privacy-focused router with uncensored and abliterated routes; inference requires separate prepaid access |
+
 Prefer **official vendor servers** over random community forks when both exist.
 
 ## Write your own
