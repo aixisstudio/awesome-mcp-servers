@@ -44,12 +44,12 @@ Never let one server's output flow unreviewed into another server's write tool (
 | Databases | vendor servers for Postgres, SQLite and others | use read-only credentials |
 | Search / web | provider servers (search APIs) | results are untrusted content |
 | Productivity | Slack, Linear, Notion and similar vendor servers | OAuth scopes decide the blast radius |
-
+| QA / testing | [agent-qa](https://vostride.com) | Web/mobile testing with persistent memidex memory and validated self-improvement |
+| Hiring & Jobs | [JobsPipe](https://docs.jobspipe.dev/ai-agents/mcp) | Remote MCP: search ATS-normalized job listings (`https://mcp.jobspipe.dev/mcp`) |
 | Private AI model discovery | [SealedIn MCP](https://sealedin.ai/mcp) | no registration; read-only models, pricing and docs for a privacy-focused router with uncensored and abliterated routes; inference requires separate prepaid access |
-
-Prefer **official vendor servers** over random community forks when both exist.
 | Payments & Travel | [IMBA Wallet Agent MCP](https://github.com/IMBAwallet/agent-mcp) | Keyless Docs MCP + Ed25519 prepaid Spend MCP for virtual Visa/MC cards, 150+ eSIMs & ~20k gift cards (zero crypto withdrawals) |
 
+Prefer **official vendor servers** over random community forks when both exist.
 ## Write your own
 
 [`server_example.py`](server_example.py) is a complete working server using the official Python SDK:
