@@ -48,6 +48,7 @@ Never let one server's output flow unreviewed into another server's write tool (
 | Hiring & Jobs | [JobsPipe](https://docs.jobspipe.dev/ai-agents/mcp) | Remote MCP: search ATS-normalized job listings (`https://mcp.jobspipe.dev/mcp`) |
 | Private AI model discovery | [SealedIn MCP](https://sealedin.ai/mcp) | no registration; read-only models, pricing and docs for a privacy-focused router with uncensored and abliterated routes; inference requires separate prepaid access |
 | Payments & Travel | [IMBA Wallet Agent MCP](https://github.com/IMBAwallet/agent-mcp) | Keyless Docs MCP + Ed25519 prepaid Spend MCP for virtual Visa/MC cards, 150+ eSIMs & ~20k gift cards (zero crypto withdrawals) |
+| Healthcare & public health | [Health Vietnam MCP](https://github.com/healthvietnam/healthvietnam.com) | Keyless Streamable HTTP MCP (`https://healthvietnam.com/mcp`, 12 read-only tools), 60 browser-private clinical calculators, 52 quiz methodologies, 134,700+ Vietnam BHYT facilities, and 5 `SKILL.md` skills across 15 languages; educational reference only (Zero-PHI) |
 
 Prefer **official vendor servers** over random community forks when both exist.
 ## Write your own
