@@ -48,6 +48,7 @@ Never let one server's output flow unreviewed into another server's write tool (
 | Hiring & Jobs | [JobsPipe](https://docs.jobspipe.dev/ai-agents/mcp) | Remote MCP: search ATS-normalized job listings (`https://mcp.jobspipe.dev/mcp`) |
 | Private AI model discovery | [SealedIn MCP](https://sealedin.ai/mcp) | no registration; read-only models, pricing and docs for a privacy-focused router with uncensored and abliterated routes; inference requires separate prepaid access |
 | Payments & Travel | [IMBA Wallet Agent MCP](https://github.com/IMBAwallet/agent-mcp) | Keyless Docs MCP + Ed25519 prepaid Spend MCP for virtual Visa/MC cards, 150+ eSIMs & ~20k gift cards (zero crypto withdrawals) |
+| Travel eSIM data | [Inbox eSIM](https://inboxesim.com/mcp-docs) | Remote MCP, no sign-in (`https://inboxesim.com/mcp/claude`): find travel eSIM plans, compare prices across brands, check a phone; read-only, the user pays on the site |
 
 Prefer **official vendor servers** over random community forks when both exist.
 ## Write your own
